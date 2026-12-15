@@ -41,7 +41,7 @@ const Navbar = () => {
         {/* Hire Me Button */}
         <a
           href="#contact"
-          className="hidden md:inline-flex items-center gap-2 primary-button text-sm"
+          className="desktop-hire-button items-center gap-2 primary-button text-sm"
         >
           Hire Me
           <ArrowUpRight size={17} />
@@ -51,8 +51,9 @@ const Navbar = () => {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-white p-2"
-          aria-label="Toggle navigation"
+          aria-label={isOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
           {isOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
@@ -60,7 +61,10 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-[#11111b] border-t border-white/10 px-6 py-6">
+        <div
+          id="mobile-navigation"
+          className="md:hidden bg-[#11111b] border-t border-white/10 px-6 py-6"
+        >
           <div className="flex flex-col gap-5">
             {navLinks.map((link) => (
               <a

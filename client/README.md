@@ -1,16 +1,35 @@
-# React + Vite
+# Shanto Roy Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive personal portfolio built with React, Vite, Tailwind CSS, and
+Lucide icons. The site includes an introduction, education and background,
+technical skills, selected projects, and contact links.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Vite prints the local URL after the development server starts.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Verify and build
 
-## Expanding the ESLint configuration
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Personalize
+
+- Update profile text and education in `src/sections/About.jsx`.
+- Update skills in `src/sections/Skills.jsx`.
+- Update featured repository links and descriptions in `src/sections/Projects.jsx`.
+- Update social links and location in `src/sections/Contact.jsx` and
+  `src/sections/Hero.jsx`.
+- Replace `public/profile.jpg` and `public/Shanto-Roy-CV.pdf` with current
+  profile and CV files.
+
+The contact actions link to public social profiles; this frontend does not
+include a contact-form backend.
