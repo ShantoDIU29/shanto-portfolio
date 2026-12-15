@@ -2,32 +2,42 @@ import { Download, ArrowRight } from "lucide-react";
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center pt-24 px-6">
-      <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <p className="text-purple-400 font-semibold mb-4">
-            WELCOME TO MY PORTFOLIO
-          </p>
+    <section
+      id="home"
+      className="min-h-screen flex items-center pt-28 pb-16"
+    >
+      <div className="section-container grid md:grid-cols-2 gap-14 items-center">
 
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+        {/* Left Content */}
+        <div className="order-2 md:order-1">
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500/20 bg-purple-500/10 text-purple-300 text-sm font-medium mb-7">
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            WELCOME TO MY PORTFOLIO
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
             Hi, I'm
-            <span className="text-purple-500"> Shanto Roy</span>
+            <br />
+            <span className="gradient-text">Shanto Roy</span>
           </h1>
 
-          <h2 className="text-xl md:text-2xl text-gray-300 mt-5">
+          <h2 className="text-xl sm:text-2xl font-semibold text-gray-300 mt-6">
             Full-Stack Web Developer
           </h2>
 
-          <p className="text-gray-400 mt-6 leading-8 max-w-xl">
-            I am a Computer Science and Engineering graduate passionate about
-            building modern, responsive and user-friendly web applications. I
-            enjoy solving problems and learning new technologies.
+          <p className="text-gray-400 leading-8 mt-6 max-w-xl">
+            I am a Computer Science and Engineering graduate passionate
+            about building modern, responsive and user-friendly web
+            applications. I enjoy solving problems, exploring new
+            technologies and turning ideas into practical solutions.
           </p>
 
-          <div className="flex flex-wrap gap-4 mt-8">
+          {/* Buttons */}
+          <div className="flex flex-wrap gap-4 mt-9">
             <a
               href="#projects"
-              className="flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg transition"
+              className="primary-button"
             >
               View Projects
               <ArrowRight size={18} />
@@ -36,33 +46,35 @@ const Hero = () => {
             <a
               href="/Shanto-Roy-CV.pdf"
               download
-              className="flex items-center gap-2 px-6 py-3 border border-white/20 hover:border-purple-500 rounded-lg transition"
+              className="secondary-button"
             >
               <Download size={18} />
               Download CV
             </a>
           </div>
 
-          <div className="flex gap-5 mt-10">
+          {/* Social Links */}
+          <div className="flex items-center gap-4 mt-10">
+            <span className="text-sm text-gray-500">
+              Find me on
+            </span>
+
             <a
               href="https://github.com/ShantoDIU29"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="text-gray-400 hover:text-purple-400 transition"
+              className="w-11 h-11 rounded-xl border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500 hover:bg-purple-500/10 transition"
             >
              <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="27"
-  height="27"
+  width="20"
+  height="20"
   viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  strokeWidth="2"
-  strokeLinecap="round"
-  strokeLinejoin="round"
+  fill="currentColor"
+  aria-hidden="true"
 >
-  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.78 1.14 3 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.53A11.1 11.1 0 0 0 12 .9Z" />
 </svg>
             </a>
 
@@ -71,36 +83,50 @@ const Hero = () => {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="text-gray-400 hover:text-purple-400 transition"
+              className="w-11 h-11 rounded-xl border border-white/10 flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-500 hover:bg-blue-500/10 transition"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="27"
-                height="27"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
+             <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+</svg>
             </a>
           </div>
         </div>
 
-        <div className="flex justify-center">
-          <div className="w-64 h-64 md:w-80 md:h-80 rounded-full p-1 bg-gradient-to-br from-purple-500 to-blue-500 shadow-2xl shadow-purple-500/20">
-            <img
-              src="/profile.jpg"
-              alt="Shanto Roy"
-              className="w-full h-full rounded-full object-cover border-4 border-[#09090b]"
-            />
+        {/* Right Profile Image */}
+        <div className="order-1 md:order-2 flex justify-center">
+          <div className="relative">
+
+            <div className="absolute -inset-6 rounded-full bg-purple-600/20 blur-3xl"></div>
+
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[390px] lg:h-[390px] rounded-full p-1 bg-gradient-to-br from-purple-500 via-indigo-500 to-blue-500 shadow-2xl shadow-purple-500/20">
+              <div className="w-full h-full rounded-full overflow-hidden border-8 border-[#09090f] bg-[#171725]">
+                <img
+                  src="/profile.jpg"
+                  alt="Shanto Roy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="absolute -bottom-4 -right-2 sm:right-0 px-5 py-3 rounded-xl border border-white/10 bg-[#171725]/95 backdrop-blur-xl shadow-xl">
+              <p className="text-sm font-semibold text-white">
+                CSE Graduate
+              </p>
+              <p className="text-xs text-gray-400 mt-1">
+                Class of 2026
+              </p>
+            </div>
+
           </div>
         </div>
+
       </div>
     </section>
   );

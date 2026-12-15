@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,62 +14,77 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#09090b]/90 backdrop-blur-lg border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="fixed top-0 left-0 w-full z-50 border-b border-white/[0.07] bg-[#09090f]/80 backdrop-blur-xl">
+      <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
 
         {/* Logo */}
-        <a href="#home" className="text-2xl font-bold">
-          Shanto<span className="text-purple-500">.</span>
+        <a
+          href="#home"
+          className="text-2xl font-extrabold tracking-tight"
+        >
+          Shanto<span className="gradient-text">.</span>
         </a>
 
-        {/* Desktop Menu */}
+        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-gray-400 hover:text-purple-400 transition"
+              className="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-300"
             >
               {link.name}
             </a>
           ))}
         </div>
 
-        {/* Contact Button */}
+        {/* Hire Me Button */}
         <a
           href="#contact"
-          className="hidden md:block px-5 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 transition"
+          className="hidden md:inline-flex items-center gap-2 primary-button text-sm"
         >
           Hire Me
+          <ArrowUpRight size={17} />
         </a>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-white"
+          className="md:hidden text-white p-2"
           aria-label="Toggle navigation"
           aria-expanded={isOpen}
         >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          {isOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden px-6 pb-5 flex flex-col gap-5 bg-[#09090b]">
-          {navLinks.map((link) => (
+        <div className="md:hidden bg-[#11111b] border-t border-white/10 px-6 py-6">
+          <div className="flex flex-col gap-5">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-gray-300 hover:text-purple-400 transition"
+              >
+                {link.name}
+              </a>
+            ))}
+
             <a
-              key={link.name}
-              href={link.href}
+              href="#contact"
               onClick={() => setIsOpen(false)}
-              className="text-gray-300 hover:text-purple-400"
+              className="primary-button justify-center mt-2"
             >
-              {link.name}
+              Hire Me
+              <ArrowUpRight size={17} />
             </a>
-          ))}
+          </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
