@@ -20,8 +20,9 @@ npm run build
 npm run preview
 ```
 
-The website is a static frontend. Its contact links open public GitHub and
-LinkedIn profiles; no server or contact-form credentials are required.
+The website is a static frontend. Contact actions open the email client or
+public GitHub and LinkedIn profiles; no server or contact-form credentials
+are required.
 
 See [`client/README.md`](./client/README.md) for project structure and
 personalization notes.

@@ -1,4 +1,13 @@
-import { ArrowUpRight, Code2, ExternalLink, MapPin, Send } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  ExternalLink,
+  Mail,
+  MapPin,
+} from "lucide-react";
+
+const contactEmail = "shantosr3559@gmail.com";
+const emailHref = `mailto:${contactEmail}?subject=Portfolio%20inquiry`;
 
 const Contact = () => (
   <section id="contact" className="section-padding">
@@ -16,18 +25,16 @@ const Contact = () => (
               <span className="gradient-text">Let&apos;s talk.</span>
             </h2>
             <p className="mt-6 max-w-xl leading-7 text-gray-400">
-              Interested in working together or just want to say hello? Reach
-              out through LinkedIn or find me on GitHub.
+              Interested in working together or just want to say hello? Send
+              me an email or connect through LinkedIn.
             </p>
 
             <a
-              href="https://linkedin.com/in/shanto-roy-435007329"
-              target="_blank"
-              rel="noreferrer"
+              href={emailHref}
               className="primary-button mt-8"
             >
-              <Send size={17} aria-hidden="true" />
-              Connect on LinkedIn
+              <Mail size={17} aria-hidden="true" />
+              Send an email
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
@@ -67,6 +74,22 @@ const Contact = () => (
                 </span>
               </span>
               <ArrowUpRight size={17} className="text-gray-500" aria-hidden="true" />
+            </a>
+
+            <a
+              href={emailHref}
+              className="project-contact-link flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-200">
+                <Mail size={20} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs text-gray-500">EMAIL</span>
+                <span className="mt-1 block break-all text-sm font-semibold text-white">
+                  {contactEmail}
+                </span>
+              </span>
+              <ArrowUpRight size={17} className="shrink-0 text-gray-500" aria-hidden="true" />
             </a>
 
             <div className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 sm:col-span-2 lg:col-span-1">

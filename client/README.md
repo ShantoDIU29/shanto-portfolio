@@ -31,5 +31,5 @@ npm run preview
 - Replace `public/profile.jpg` and `public/Shanto-Roy-CV.pdf` with current
   profile and CV files.
 
-The contact actions link to public social profiles; this frontend does not
-include a contact-form backend.
+The contact actions open an email client or public social profiles; this
+frontend does not include a contact-form backend.
