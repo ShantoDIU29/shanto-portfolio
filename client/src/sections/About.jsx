@@ -10,7 +10,7 @@ const highlights = [
     title: "Featured projects",
   },
   {
-    number: "3.76 / 4.00",
+    number: "3.96 / 4.00",
     title: "CGPA",
   },
   {
@@ -23,7 +23,7 @@ const milestones = [
   {
     type: "Education",
     title: "BSc in Computer Science & Engineering",
-    detail: "Dhaka International University · 2022–2026 · CGPA: 3.76 / 4.00",
+    detail: "Dhaka International University · 2022–2026 · CGPA: 3.96 / 4.00",
   },
   {
     type: "Certification",
