@@ -134,10 +134,17 @@ const Navbar = () => {
       >
         <a
           href="#home"
-          className="shrink-0 text-xl font-extrabold tracking-tight text-copy"
+          className="flex shrink-0 items-center gap-2.5 text-xl font-extrabold tracking-tight text-copy"
           aria-label="Shanto Roy, home"
         >
-          Shanto<span className="text-primary">.</span>
+          <img
+            src="/profile.jpg"
+            alt=""
+            width="40"
+            height="40"
+            className="h-10 w-10 rounded-full border border-border object-cover"
+          />
+          <span>Shanto<span className="text-primary">.</span></span>
         </a>
 
         <div className="hidden items-center gap-3 xl:flex 2xl:gap-5">
