@@ -9,6 +9,7 @@ const projects = [
       "A full-stack courier delivery management system built with React, Node.js, Express.js, and MongoDB.",
     technologies: ["React", "Node.js", "Express.js", "MongoDB"],
     href: "https://github.com/ShantoDIU29/courier-delivery-system",
+    liveHref: "https://courier-delivery-system.netlify.app/",
     visual: "courier",
     visualLabel: "Delivery dashboard concept",
   },
@@ -20,6 +21,7 @@ const projects = [
       "A resume-analyzer project exploring how AI can support the resume review process. Visit the repository for its current implementation.",
     technologies: ["JavaScript", "AI", "Web application"],
     href: "https://github.com/ShantoDIU29/AI-Resume-Analyzer",
+    liveHref: "https://ai-resume-analyzer-new.netlify.app/",
     visual: "resume",
     visualLabel: "Resume analysis concept",
   },
@@ -31,6 +33,7 @@ const projects = [
       "A simple, interactive Tic Tac Toe game built with React and modern interface styling.",
     technologies: ["React", "JavaScript", "CSS"],
     href: "https://github.com/ShantoDIU29/tic-tac-toe",
+    liveHref: "https://tic-tac-toe-e7c05.web.app/",
     visual: "game",
     visualLabel: "Tic Tac Toe game concept",
   },
@@ -131,7 +134,7 @@ const Projects = () => (
         </div>
         <p className="max-w-lg leading-7 text-gray-400">
           A few projects from my GitHub, from full-stack applications to
-          smaller experiments. Open a repository to explore the code.
+          smaller experiments. Visit a live demo or explore the source code.
         </p>
       </div>
 
@@ -169,17 +172,29 @@ const Projects = () => (
                 ))}
               </div>
 
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-violet-300"
-              >
-                <Code2 size={16} aria-hidden="true" />
-                View source
-                <ExternalLink size={14} aria-hidden="true" />
-                <span className="sr-only"> for {project.name} (opens in a new tab)</span>
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a
+                  href={project.liveHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition-colors hover:text-violet-200"
+                >
+                  Visit live site
+                  <ExternalLink size={14} aria-hidden="true" />
+                  <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+                </a>
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-violet-300"
+                >
+                  <Code2 size={16} aria-hidden="true" />
+                  View source
+                  <ExternalLink size={14} aria-hidden="true" />
+                  <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+                </a>
+              </div>
             </div>
           </article>
         ))}
