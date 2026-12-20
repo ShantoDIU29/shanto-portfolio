@@ -26,7 +26,17 @@ The contact form opens a prefilled draft in the visitor's email client; it
 does not send or store form data on the site. No server or contact-form
 credentials are required.
 
-Before deploying, replace the canonical URL placeholder in `client/index.html`.
+## Deploy to Netlify
+
+The repository includes [`netlify.toml`](./netlify.toml) with the Vite build
+settings. In Netlify, choose **Add new site → Import an existing project** and
+connect this repository; Netlify will use `client` as the base directory and
+publish the generated `dist` directory. No environment variables are required.
+
+After Netlify assigns the site URL, replace `[ADD_CANONICAL_URL]` in
+`client/index.html` with that absolute URL in both the canonical and Open Graph
+tags, then push the change to trigger a redeploy.
+
 Project learning placeholders are intentionally marked in the relevant source
 files.
 
