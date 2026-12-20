@@ -22,9 +22,8 @@ npm run preview
 ```
 
 The website is a static frontend with a saved light/dark theme preference.
-The contact form opens a prefilled draft in the visitor's email client; it
-does not send or store form data on the site. No server or contact-form
-credentials are required.
+The contact form uses Netlify Forms to capture submissions. No API key or
+server-side credentials are required.
 
 ## Deploy to Netlify
 

@@ -23,9 +23,9 @@ const getFieldError = (field) => {
 
 const Contact = () => {
   const [errors, setErrors] = useState({});
-  const [draftReady, setDraftReady] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState("idle");
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = [...form.querySelectorAll("input, textarea")];
@@ -37,26 +37,28 @@ const Contact = () => {
     const invalidField = fields.find((field) => nextErrors[field.name]);
     if (invalidField) {
       invalidField.focus();
-      setDraftReady(false);
+      setSubmitStatus("idle");
       return;
     }
 
     const formData = new FormData(form);
-    const name = formData.get("name").toString().trim();
-    const email = formData.get("email").toString().trim();
-    const phone = formData.get("phone").toString().trim();
-    const subject = formData.get("subject").toString().trim();
-    const message = formData.get("message").toString().trim();
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "Not provided"}`,
-      "",
-      message,
-    ].join("\n");
+    formData.set("form-name", "contact");
 
-    setDraftReady(true);
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitStatus("submitting");
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString(),
+      });
+
+      if (!response.ok) throw new Error("Submission failed");
+
+      form.reset();
+      setSubmitStatus("success");
+    } catch {
+      setSubmitStatus("error");
+    }
   };
 
   const handleBlur = (event) => {
@@ -105,9 +107,20 @@ const Contact = () => {
           <h3 className="text-xl font-bold text-copy">Send a message</h3>
           <form
             className="mt-6 grid gap-4 md:grid-cols-2"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
             onSubmit={handleSubmit}
             noValidate
           >
+            <input type="hidden" name="form-name" value="contact" />
+            <p className="hidden">
+              <label>
+                Don&apos;t fill this out:
+                <input name="bot-field" />
+              </label>
+            </p>
             <label className="text-sm font-medium text-copy">
               Name
               <input
@@ -186,18 +199,28 @@ const Contact = () => {
             </label>
 
             <div className="md:col-span-2">
-              <button type="submit" className="primary-button">
+              <button
+                type="submit"
+                className="primary-button"
+                disabled={submitStatus === "submitting"}
+              >
                 <Send size={16} aria-hidden="true" />
-                Open email draft
+                {submitStatus === "submitting" ? "Sending..." : "Send message"}
               </button>
               <p className="mt-3 text-sm leading-6 text-muted">
-                This opens your email app with a prefilled draft. Review and
-                send it there; this website does not send or store your message.
+                Your message is submitted securely through Netlify Forms.
               </p>
-              <p className="mt-2 min-h-6 text-sm font-medium text-primary" aria-live="polite">
-                {draftReady
-                  ? "Your email app should open with the draft ready to review."
-                  : ""}
+              <p
+                className={`mt-2 min-h-6 text-sm font-medium ${
+                  submitStatus === "error" ? "text-danger" : "text-primary"
+                }`}
+                aria-live="polite"
+              >
+                {submitStatus === "success"
+                  ? "Thanks! Your message has been sent."
+                  : submitStatus === "error"
+                    ? "Could not send your message. Please try again or use the email link below."
+                    : ""}
               </p>
             </div>
           </form>

@@ -35,6 +35,6 @@ npm run preview
   profile and CV files.
 - Replace `[ADD_CANONICAL_URL]` in `index.html` before deployment.
 
-The contact form opens a prefilled draft in the visitor's email client; it
-does not send or store form data on the site. Direct contact links open public
-social profiles. This frontend does not include a contact-form backend.
+The contact form submits to Netlify Forms. Direct contact links open public
+social profiles or the visitor's email app. Configure email notifications for
+the `contact` form in the Netlify dashboard to receive submissions by email.
