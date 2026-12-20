@@ -1,58 +1,136 @@
-import { Award, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 const certifications = [
   {
     name: "AI+ Prompt Engineer Level 1",
-    issuer: "Netcom Learning-365",
+    issuer: "AI CERTs™ · Netcom Learning-365",
+    image: {
+      src: "/certifications/ai-prompt-engineer.png",
+      width: 745,
+      height: 520,
+    },
     href: "https://drive.google.com/file/d/14yTeRoMcHzXZaA3fXgrttaAkw1mN1Bba/view",
   },
   {
     name: "AI-Powered Full Stack Development with Python & Django",
+    issuer: "Ostad",
+    image: {
+      src: "/certifications/python-django-full-stack.png",
+      width: 804,
+      height: 572,
+    },
     href: "https://drive.google.com/file/d/1WSl_5X5aqRFBzhQknD5TiEFCY6K0iCvp/view",
+  },
+  {
+    name: "Corporate Presentation Skills",
+    issuer: "GP Academy",
+    image: {
+      src: "/certifications/corporate-presentation-skills.png",
+      width: 790,
+      height: 566,
+    },
+    href: "https://drive.google.com/file/d/1LPmwRdq3tQx_KJrPlAJ9llCP6vzF-aCW/view?usp=sharing",
+  },
+  {
+    name: "LinkedIn 101",
+    issuer: "GP Academy",
+    image: {
+      src: "/certifications/linkedin-101.png",
+      width: 788,
+      height: 561,
+    },
+    href: "https://drive.google.com/file/d/1YxNZTLYHTFCzKnump5egzt33WUfCQ48a/view?usp=sharing",
+  },
+  {
+    name: "Career Launchpad",
+    issuer: "GP Academy",
+    image: {
+      src: "/certifications/career-launchpad.png",
+      width: 794,
+      height: 570,
+    },
+    href: "https://drive.google.com/file/d/1nSx5d9qIcvQk_APoLcSENOzCh0eu-JpC/view?usp=sharing",
+  },
+  {
+    name: "Art of Communication",
+    issuer: "GP Academy",
+    image: {
+      src: "/certifications/art-of-communication.png",
+      width: 798,
+      height: 565,
+    },
+    href: "https://drive.google.com/file/d/17Vkdno9gn3WwoGRHUNOh4yCpevOnhF5G/view?usp=sharing",
+  },
+  {
+    name: "Acing Aptitude Tests",
+    issuer: "GP Academy",
+    image: {
+      src: "/certifications/acing-aptitude-tests.png",
+      width: 791,
+      height: 565,
+    },
+    href: "https://drive.google.com/file/d/13koij1auwvV_jfVXLr9xdwcm9y0WIT0P/view?usp=sharing",
+  },
+  {
+    name: "Smart CV",
+    issuer: "GP Academy",
+    image: {
+      src: "/certifications/smart-cv.png",
+      width: 788,
+      height: 561,
+    },
+    href: "https://drive.google.com/file/d/1pv-BxFHfQ-Mr8PtkAMeRr7boiV_h-XtX/view?usp=sharing",
+  },
+  {
+    name: "Excel Essentials for Workplace Productivity",
+    issuer: "Passport to Earning Bangladesh",
+    image: {
+      src: "/certifications/excel-essentials-workplace-productivity.png",
+      width: 787,
+      height: 574,
+    },
+    href: "https://drive.google.com/file/d/1wBQ7aKump5Uj1dq6K5fSefoI6vFDb3xk/view?usp=sharing",
   },
 ];
 
 const Certifications = () => (
-  <section id="certifications" className="section-padding relative overflow-hidden">
-    <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-violet-600/10 blur-[120px]" />
-
-    <div className="section-container relative">
-      <div className="mb-12">
+  <section id="certifications" className="section-padding">
+    <div className="section-container">
+      <div className="mb-9">
         <p className="section-kicker mb-4">CERTIFICATIONS &amp; ACHIEVEMENTS</p>
         <h2 className="section-title">
-          Learning and <span className="gradient-text">growing.</span>
+          Learning and <span className="text-primary">growing.</span>
         </h2>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {certifications.map((certification) => (
           <article
             key={certification.name}
-            className="rounded-2xl border border-white/[0.08] bg-[#11111b]/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-violet-300/30 hover:bg-[#141421] sm:p-8"
+            className="surface-card flex h-full flex-col p-6 sm:p-7"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/10 text-violet-200">
-              <Award size={22} aria-hidden="true" />
-            </div>
-            <h3 className="mt-6 text-lg font-bold leading-7 text-white">
+            <img
+              src={certification.image.src}
+              alt={`${certification.name} certificate`}
+              width={certification.image.width}
+              height={certification.image.height}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[3/2] w-full rounded-xl border border-border bg-white object-contain p-1"
+            />
+            <h3 className="mt-5 text-lg font-bold leading-7 text-copy">
               {certification.name}
             </h3>
-            {certification.issuer && (
-              <p className="mt-2 text-sm text-gray-400">
-                {certification.issuer}
-              </p>
-            )}
+            <p className="mt-2 text-sm text-muted">{certification.issuer}</p>
             <a
               href={certification.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition-colors hover:text-violet-200"
+              className="primary-button compact-button mt-auto w-fit"
+              aria-label={`Verify ${certification.name} certificate (opens in a new tab)`}
             >
-              View certificate
+              Verify
               <ExternalLink size={14} aria-hidden="true" />
-              <span className="sr-only">
-                {" "}
-                for {certification.name} (opens in a new tab)
-              </span>
             </a>
           </article>
         ))}

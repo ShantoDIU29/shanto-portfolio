@@ -1,8 +1,8 @@
 # Shanto Roy Portfolio
 
-A responsive personal portfolio built with React, Vite, Tailwind CSS, and
-Lucide icons. The site includes an introduction, education and background,
-technical skills, selected projects, and contact links.
+A responsive personal portfolio built with React, Vite, Tailwind CSS, Lucide,
+and React Icons. The site includes an introduction, education, technical
+skills, competitive programming, certificates, projects, and contact links.
 
 ## Run locally
 
@@ -25,11 +25,16 @@ npm run preview
 
 - Update profile text and education in `src/sections/About.jsx`.
 - Update skills in `src/sections/Skills.jsx`.
-- Update featured repository links and descriptions in `src/sections/Projects.jsx`.
-- Update social links and location in `src/sections/Contact.jsx` and
+- Add project screenshots under `public/projects` and set their paths in
+  `src/sections/Projects.jsx`; replace the marked learning placeholders there.
+- Add certificate records and images in `src/sections/Certifications.jsx` and
+  `public/certifications`.
+- Update social/contact links in `src/sections/Contact.jsx` and
   `src/sections/Hero.jsx`.
 - Replace `public/profile.jpg` and `public/Shanto-Roy-CV.pdf` with current
   profile and CV files.
+- Replace `[ADD_CANONICAL_URL]` in `index.html` before deployment.
 
-The contact actions open an email client or public social profiles; this
-frontend does not include a contact-form backend.
+The contact form opens a prefilled draft in the visitor's email client; it
+does not send or store form data on the site. Direct contact links open public
+social profiles. This frontend does not include a contact-form backend.
